@@ -1,26 +1,56 @@
-# Project Empty Template
+# Desafio Técnico QA - Automation Exercise
 
-Este é um repositório de exemplo para você começar a desenvolver a questão, leia com atenção os requisitos do enunciado da questão na plataforma e seguia as boas práticas sobre como utilizar este repositório.
+Este repositório contém a solução para o desafio técnico de automação, cobrindo fluxos de interface Web e testes de API. O projeto foi estruturado seguindo as melhores práticas de **Clean Code** e a arquitetura **Page Object Model (POM)**.
 
+## 🛠️ Tecnologias e Versões
+*   **Python:** 3.12+ (Executado e validado na versão 3.14)
+*   **Playwright:** Framework principal para automação Web (Resiliente e sem esperas fixas).
+*   **Pytest:** Runner para execução e gerenciamento dos testes.
+*   **Faker:** Geração de dados dinâmicos para o registro de novos usuários.
+*   **Requests:** Biblioteca para validação do endpoint de API.
 
-## Readme do Repositório
+## 📁 Estrutura do Projeto
+```text
+desafio_junior/
+###
+├── pages/                  # Camada Page Objects (Lógica e Seletores)
+│   └── automation_pages.py
+├── tests/                  # Camada de Testes (Asserções)
+│   ├── test_registro.py    # Desafio 01: Registro E2E
+│   ├── test_carrinho.py    # Desafio 02: Inventário e Cálculos
+│   └── test_api.py         # Desafio API: Lista de produtos
+├── conftest.py             # Configuração de Fixtures e Browser
+└── README.md               # Documentação
+```
 
-- Deve conter o título do projeto
-- Uma descrição sobre o projeto em frase
-- Deve conter uma lista com linguagem, framework e/ou tecnologias usadas
-- Como instalar e usar o projeto (instruções)
-- Não esqueça o [.gitignore](https://www.toptal.com/developers/gitignore)
-- Se está usando github pessoal, referencie que é um challenge by coodesh:  
+## 🚀 Como Executar
 
->  This is a challenge by [Coodesh](https://coodesh.com/)
+### 1. Instalar as dependências
+```bash
+pip install pytest-playwright faker requests
+```
 
-## Finalização e Instruções para a Apresentação
+### 2. Instalar os binários
+```bash
+python -m playwright install chromium
+```
 
-1. Adicione o link do repositório com a sua solução na questão na plataforma
-2. Verifique se o Readme está bom e faça o commit final em seu repositório;
-3. Envie e aguarde as instruções para seguir. Caso o teste tenha apresentação de vídeo, dentro da tela de entrega será possível gravar após adicionar o link do repositório. Sucesso e boa sorte. =)
+### 3. Rodar todos os Testes
+```bash
+python -m pytest
+```
 
+### 4. Rodar com interface visual (Headed)
+```bash
+python -m pytest --headed
+```
 
-## Suporte
+## 🎯 Cobertura dos Desafios
+Web: Registro E2E
+Fluxo completo de criação de conta utilizando dados dinâmicos. Validação da mensagem de sucesso "ACCOUNT CREATED!" e parágrafos de confirmação detalhados.
 
-Para tirar dúvidas sobre o processo envie uma mensagem diretamente a um especialista no chat da plataforma. 
+Web: Manipulação de Inventário
+Adição de 4 unidades de um produto ao carrinho. Validação da quantidade no resumo e verificação lógica de valores: (Preço Unitário * 4) == Preço Total.
+
+API: Lista de Produtos
+Validação do endpoint GET /api/productsList garantindo Status Code 200 e integridade dos dados retornados (lista não nula e com campos válidos).

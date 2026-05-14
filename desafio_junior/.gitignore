@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+test-results/
+playwright-report/
+blob-report/
+venv/
+.venv/
+.DS_Store
+Thumbs.db
